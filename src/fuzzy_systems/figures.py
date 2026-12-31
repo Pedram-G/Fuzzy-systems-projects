@@ -9,10 +9,13 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+from .baselines import nlm_log, srad
+from .closed_loop import simulate_lfc_closed_loop, simulate_pv_mppt
 from .experiments import baselines, make_phantom
 from .lfc import simulate_step
 from .metrics import psnr, ssim
 from .pv import control_surface
+from .real_image import load_real_ultrasound
 from .speckle import add_speckle, fuzzy_speckle_denoise
 
 
@@ -68,12 +71,61 @@ def lfc_step(out: Path) -> None:
     plt.close(fig)
 
 
+def real_ultrasound_panel(out: Path) -> None:
+    original = load_real_ultrasound()
+    noisy = add_speckle(original, 0.04, seed=42)
+    panels = [
+        ("Real gallbladder US (CC0)", original),
+        ("+ speckle var=0.04", noisy),
+        ("Fuzzy CV filter", fuzzy_speckle_denoise(noisy)),
+        ("SRAD", srad(noisy)),
+        ("NLM (log)", nlm_log(noisy)),
+    ]
+    fig, axes = plt.subplots(1, 5, figsize=(15, 3.6))
+    for ax, (title, img) in zip(axes, panels, strict=True):
+        ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+        ax.set_title(title, fontsize=10)
+        ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out / "real_ultrasound_panel.png", dpi=150)
+    plt.close(fig)
+
+
+def closed_loop_panel(out: Path) -> None:
+    pv = simulate_pv_mppt()
+    lfc = simulate_lfc_closed_loop()
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+    axes[0].plot(pv["fuzzy"]["time"], pv["fuzzy"]["ideal_power"], "--", label="Ideal MPP")
+    axes[0].plot(pv["fuzzy"]["time"], pv["fuzzy"]["power"], label="Fuzzy MPPT")
+    axes[0].plot(
+        pv["perturb_observe"]["time"], pv["perturb_observe"]["power"], label="Perturb & observe"
+    )
+    axes[0].set_xlabel("Time [s]")
+    axes[0].set_ylabel("PV power [W]")
+    axes[0].set_title("Closed-loop MPPT under irradiance steps")
+    axes[0].grid(True, alpha=0.3)
+    axes[0].legend()
+    for i in range(3):
+        axes[1].plot(lfc["time"], lfc["open_loop"][i], "--", alpha=0.6, label=f"Area {i + 1} open")
+        axes[1].plot(lfc["time"], lfc["fuzzy_pi"][i], label=f"Area {i + 1} fuzzy PI")
+    axes[1].set_xlabel("Time [s]")
+    axes[1].set_ylabel("Frequency deviation [pu]")
+    axes[1].set_title("Closed-loop LFC: fuzzy PI vs open loop")
+    axes[1].grid(True, alpha=0.3)
+    axes[1].legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(out / "closed_loop.png", dpi=150)
+    plt.close(fig)
+
+
 def main(out_dir: str = "figures") -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     speckle_panel(out)
     pv_surface(out)
     lfc_step(out)
+    real_ultrasound_panel(out)
+    closed_loop_panel(out)
     print(f"figures written to {out}")
 
 

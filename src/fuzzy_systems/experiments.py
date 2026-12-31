@@ -17,6 +17,7 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter, median_filter, uniform_filter
 
+from .baselines import nlm_log, srad
 from .metrics import psnr, ssim
 from .speckle import _edge_filter, add_speckle, fuzzy_speckle_denoise
 
@@ -45,6 +46,8 @@ def baselines(noisy: np.ndarray) -> dict[str, np.ndarray]:
         "median_5x5": median_filter(noisy, 5, mode="nearest"),
         "gaussian": gaussian_filter(noisy, 1.0, mode="nearest"),
         "bilateral_log": bilateral,
+        "srad": srad(noisy),
+        "nlm_log": nlm_log(noisy),
     }
 
 
@@ -122,6 +125,22 @@ def main(out_dir: str = "results") -> None:
         writer.writeheader()
         writer.writerows(rows)
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    from .closed_loop import simulate_lfc_closed_loop, simulate_pv_mppt
+    from .real_image import evaluate_real_image
+
+    (out / "real_image.json").write_text(json.dumps(evaluate_real_image(), indent=2) + "\n")
+    pv = simulate_pv_mppt()
+    closed = {
+        "pv_mppt": {
+            name: {
+                "tracking_efficiency": round(v["tracking_efficiency"], 4),
+                "final_power_w": round(v["final_power_w"], 2),
+            }
+            for name, v in pv.items()
+        },
+        "lfc": simulate_lfc_closed_loop()["metrics"],
+    }
+    (out / "closed_loop.json").write_text(json.dumps(closed, indent=2) + "\n")
     for key, value in summary.items():
         print(key, value)
 
