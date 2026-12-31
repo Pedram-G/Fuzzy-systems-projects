@@ -1,0 +1,146 @@
+{
+  "bilateral_log@var=0.01": {
+    "psnr_db_mean": 26.091,
+    "psnr_db_std": 0.033,
+    "ssim_mean": 0.9528,
+    "ssim_std": 0.0003
+  },
+  "bilateral_log@var=0.04": {
+    "psnr_db_mean": 25.089,
+    "psnr_db_std": 0.048,
+    "ssim_mean": 0.8797,
+    "ssim_std": 0.0009
+  },
+  "bilateral_log@var=0.09": {
+    "psnr_db_mean": 22.947,
+    "psnr_db_std": 0.024,
+    "ssim_mean": 0.5688,
+    "ssim_std": 0.0029
+  },
+  "fuzzy_fixed@var=0.01": {
+    "psnr_db_mean": 23.342,
+    "psnr_db_std": 0.011,
+    "ssim_mean": 0.8546,
+    "ssim_std": 0.0005
+  },
+  "fuzzy_fixed@var=0.04": {
+    "psnr_db_mean": 22.959,
+    "psnr_db_std": 0.017,
+    "ssim_mean": 0.7657,
+    "ssim_std": 0.0017
+  },
+  "fuzzy_fixed@var=0.09": {
+    "psnr_db_mean": 21.973,
+    "psnr_db_std": 0.025,
+    "ssim_mean": 0.6301,
+    "ssim_std": 0.0043
+  },
+  "fuzzy_legacy_rescaled@var=0.01": {
+    "psnr_db_mean": 6.475,
+    "psnr_db_std": 0.016,
+    "ssim_mean": 0.6381,
+    "ssim_std": 0.0005
+  },
+  "fuzzy_legacy_rescaled@var=0.04": {
+    "psnr_db_mean": 6.643,
+    "psnr_db_std": 0.031,
+    "ssim_mean": 0.6263,
+    "ssim_std": 0.0016
+  },
+  "fuzzy_legacy_rescaled@var=0.09": {
+    "psnr_db_mean": 6.817,
+    "psnr_db_std": 0.023,
+    "ssim_mean": 0.5863,
+    "ssim_std": 0.0036
+  },
+  "fuzzy_legacy_ssim_mismatched_scale@var=0.01": {
+    "psnr_db_mean": 7.226,
+    "psnr_db_std": 0.0,
+    "ssim_mean": 0.018,
+    "ssim_std": 0.0
+  },
+  "fuzzy_legacy_ssim_mismatched_scale@var=0.04": {
+    "psnr_db_mean": 7.225,
+    "psnr_db_std": 0.0,
+    "ssim_mean": 0.0178,
+    "ssim_std": 0.0
+  },
+  "fuzzy_legacy_ssim_mismatched_scale@var=0.09": {
+    "psnr_db_mean": 7.225,
+    "psnr_db_std": 0.001,
+    "ssim_mean": 0.0177,
+    "ssim_std": 0.0001
+  },
+  "gaussian@var=0.01": {
+    "psnr_db_mean": 32.054,
+    "psnr_db_std": 0.012,
+    "ssim_mean": 0.8975,
+    "ssim_std": 0.0009
+  },
+  "gaussian@var=0.04": {
+    "psnr_db_mean": 29.555,
+    "psnr_db_std": 0.009,
+    "ssim_mean": 0.7319,
+    "ssim_std": 0.0022
+  },
+  "gaussian@var=0.09": {
+    "psnr_db_mean": 27.193,
+    "psnr_db_std": 0.021,
+    "ssim_mean": 0.5792,
+    "ssim_std": 0.0028
+  },
+  "mean_5x5@var=0.01": {
+    "psnr_db_mean": 29.681,
+    "psnr_db_std": 0.02,
+    "ssim_mean": 0.9242,
+    "ssim_std": 0.0005
+  },
+  "mean_5x5@var=0.04": {
+    "psnr_db_mean": 28.743,
+    "psnr_db_std": 0.023,
+    "ssim_mean": 0.8347,
+    "ssim_std": 0.0014
+  },
+  "mean_5x5@var=0.09": {
+    "psnr_db_mean": 27.533,
+    "psnr_db_std": 0.02,
+    "ssim_mean": 0.7278,
+    "ssim_std": 0.0021
+  },
+  "median_5x5@var=0.01": {
+    "psnr_db_mean": 35.973,
+    "psnr_db_std": 0.093,
+    "ssim_mean": 0.935,
+    "ssim_std": 0.0001
+  },
+  "median_5x5@var=0.04": {
+    "psnr_db_mean": 30.208,
+    "psnr_db_std": 0.108,
+    "ssim_mean": 0.7982,
+    "ssim_std": 0.0005
+  },
+  "median_5x5@var=0.09": {
+    "psnr_db_mean": 27.166,
+    "psnr_db_std": 0.073,
+    "ssim_mean": 0.6574,
+    "ssim_std": 0.0009
+  },
+  "noisy@var=0.01": {
+    "psnr_db_mean": 27.171,
+    "psnr_db_std": 0.031,
+    "ssim_mean": 0.4465,
+    "ssim_std": 0.0013
+  },
+  "noisy@var=0.04": {
+    "psnr_db_mean": 21.198,
+    "psnr_db_std": 0.025,
+    "ssim_mean": 0.2229,
+    "ssim_std": 0.001
+  },
+  "noisy@var=0.09": {
+    "psnr_db_mean": 17.726,
+    "psnr_db_std": 0.021,
+    "ssim_mean": 0.1427,
+    "ssim_std": 0.0008
+  }
+}

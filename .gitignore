@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+# MATLAB / Simulink artefacts (kept out of the tree; history retains them)
+*.slxc
+*.mat
+*.slx
+*.mdl

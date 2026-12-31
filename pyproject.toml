@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fuzzy-systems-projects"
+version = "1.0.0"
+description = "Three fuzzy-systems course projects ported to Python with honest, reproducible evaluation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pedram Ghiasvand" }]
+keywords = ["fuzzy-logic", "speckle-reduction", "ultrasound", "mppt", "load-frequency-control"]
+dependencies = [
+    "numpy>=1.26,<2.6",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+fuzzy-evaluate = "fuzzy_systems.experiments:main"
+fuzzy-figures = "fuzzy_systems.figures:main"
+
+[project.urls]
+Repository = "https://github.com/Pedram-G/Fuzzy-systems-projects"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
