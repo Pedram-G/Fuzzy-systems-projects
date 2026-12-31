@@ -63,7 +63,7 @@ def _memberships(
     for ci in range(0, h, w):
         for cj in range(0, width, w):
             block = log_image[ci : ci + w, cj : cj + w]
-            var = variances[cc]
+            var = max(variances[cc], 1e-9)
             cc += 1
             for k, centre in enumerate(centres):
                 mu[ci : ci + w, cj : cj + w, k] = _E ** (-((block - centre) ** 2) / (2.0 * var))
@@ -154,8 +154,8 @@ def fuzzy_speckle_denoise(
     image = np.asarray(image, dtype=np.float64)
     if image.ndim != 2:
         raise ValueError("expected a 2-D grayscale image")
-    with np.errstate(divide="ignore"):
-        log_image = np.log(image)
+    # Floor at 1 so real scans with black (0) pixels stay finite in log.
+    log_image = np.log(np.maximum(image, 1.0))
 
     cv, variances = _block_cv(log_image, w)
     gradient = np.gradient(log_image)[0]

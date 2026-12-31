@@ -1,8 +1,10 @@
 # Fuzzy Systems Projects
 
+[فارسی](README.fa.md)
+
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![version](https://img.shields.io/badge/version-1.0.0-blue)
+![version](https://img.shields.io/badge/version-1.1.0-blue)
 
 Three fuzzy-systems course projects, originally implemented in MATLAB /
 Simulink, ported to a tested Python package with an honest, reproducible
@@ -44,16 +46,30 @@ Speckle variance 0.04:
 | Median 5×5 | 30.21 ± 0.11 | 0.798 ± 0.001 |
 | Gaussian (σ=1) | 29.56 ± 0.01 | 0.732 ± 0.002 |
 | Bilateral (log domain) | 25.09 ± 0.05 | 0.880 ± 0.001 |
+| SRAD (Yu & Acton 2002) | 31.09 ± 0.05 | 0.863 ± 0.003 |
+| Non-local means (log domain) | 29.59 ± 0.08 | 0.952 ± 0.000 |
 | Fuzzy legacy, mismatched SSIM (original) | 7.23 ± 0.00 | 0.018 ± 0.000 |
 
 Honest reading: the fuzzy filter improves SSIM substantially over the
 noisy input and beats Gaussian smoothing on SSIM at every noise level,
-but classical mean/median/bilateral baselines beat it on PSNR, and
-median/bilateral also beat it on SSIM. It is a faithful course-project
+but classical baselines beat it on PSNR, and median/bilateral/SRAD/NLM
+also beat it on SSIM (NLM reaches SSIM 0.952 at this noise level). It is a faithful course-project
 implementation, not a state-of-the-art denoiser — and now that is
 measurable instead of hidden behind an invalid metric.
 
 ![Speckle panel](figures/speckle_panel.png)
+
+### Real ultrasound image
+
+The same evaluation on a real gallbladder scan (Mikael Häggström, CC0
+1.0; see [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md)): seeded speckle
+added to the scan, scored against the original, plus no-reference
+ENL/edge-preservation metrics on the untouched image. At variance 0.04
+the fuzzy filter improves SSIM 0.669 → 0.865, but SRAD (0.910), NLM
+(0.895) and even Gaussian smoothing (0.921) score higher — the phantom
+ranking holds on real anatomy. Full tables in [`RESULTS.md`](RESULTS.md).
+
+![Real ultrasound panel](figures/real_ultrasound_panel.png)
 
 ## Projects 1 and 2
 
@@ -71,13 +87,32 @@ response to the original load steps.
 
 ![LFC step response](figures/lfc_step_response.png)
 
+### Closed-loop simulations
+
+Both loops are also closed with transparent plant models
+(`fuzzy_systems.closed_loop`): the PV fuzzy FIS drives a boost
+converter on a single-diode module under irradiance steps
+(1000→600→850→400 W/m²), reaching **99.71%** tracking efficiency vs
+**99.94%** for perturb-and-observe; a fuzzy-PI controller on each LFC
+area restores frequency to ≈4×10⁻⁶ pu (open loop: 1.6×10⁻⁴ pu) and
+halves total IAE (0.0214 vs 0.0397).
+
+![Closed loop](figures/closed_loop.png)
+
 ## Quick start
 
 ```bash
 pip install -e ".[dev]"
 pytest -q
-fuzzy-evaluate   # writes results/results.csv + results/summary.json
+fuzzy-evaluate   # writes results/*.csv/json (phantom, real image, closed loop)
 fuzzy-figures    # writes figures/*.png
+```
+
+Interactive demo (add speckle, denoise live, compare fuzzy/SRAD/NLM):
+
+```bash
+pip install -e ".[demo]"
+python app.py
 ```
 
 ```python
@@ -91,7 +126,10 @@ t, df = simulate_step(load_steps=(0.3, 0.1, 0.01))  # frequency deviation per ar
 ## Repository layout
 
 ```
-src/fuzzy_systems/   speckle.py  metrics.py  pv.py  lfc.py  experiments.py  figures.py
+src/fuzzy_systems/   speckle.py  baselines.py  real_image.py  closed_loop.py
+                     metrics.py  pv.py  lfc.py  experiments.py  figures.py
+data/                CC0 real ultrasound sample + attribution
+app.py               Gradio demo (optional `demo` extra)
 tests/               pytest suite (metrics, speckle, PV, LFC)
 results/             results.csv, summary.json (text results, no screenshots)
 figures/             generated PNGs

@@ -67,3 +67,51 @@ def test_lfc_models_and_step():
     # Load increase in area 1 dips its frequency first.
     assert df[0].min() < -1e-4
     assert abs(df[0, -1]) < abs(df[0].min())
+
+
+def test_srad_and_nlm_improve_phantom():
+    from fuzzy_systems import nlm_log, srad
+
+    clean = make_phantom(128)
+    noisy = add_speckle(clean, 0.04, seed=42)
+    for out in (srad(noisy, iterations=50), nlm_log(noisy)):
+        assert out.shape == clean.shape
+        assert psnr(out, clean) > psnr(noisy, clean)
+        assert ssim(out, clean) > ssim(noisy, clean)
+
+
+def test_real_ultrasound_loads_and_denoises():
+    from fuzzy_systems.real_image import load_real_ultrasound
+
+    image = load_real_ultrasound()
+    assert image.shape == (256, 256)
+    noisy = add_speckle(image, 0.04, seed=42)
+    out = fuzzy_speckle_denoise(noisy)
+    assert np.isfinite(out).all()
+    assert ssim(out, image) > ssim(noisy, image)
+
+
+def test_closed_loop_pv_and_lfc():
+    from fuzzy_systems import simulate_lfc_closed_loop, simulate_pv_mppt
+
+    pv = simulate_pv_mppt(duration=4.0)
+    assert pv["fuzzy"]["tracking_efficiency"] > 0.95
+    assert pv["perturb_observe"]["tracking_efficiency"] > 0.95
+    lfc = simulate_lfc_closed_loop(t_end=30.0)
+    closed, opened = lfc["metrics"]["fuzzy_pi"], lfc["metrics"]["open_loop"]
+    assert max(abs(v) for v in closed["final_df_pu"]) < max(abs(v) for v in opened["final_df_pu"])
+    assert sum(closed["iae"]) < sum(opened["iae"])
+
+
+def test_demo_core_without_gradio():
+    import importlib.util
+    from pathlib import Path
+
+    spec = importlib.util.spec_from_file_location(
+        "demo_app", Path(__file__).resolve().parents[1] / "app.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    clean, noisy, out, label = module.denoise("Synthetic phantom", 0.04, "SRAD")
+    assert clean.shape == noisy.shape == out.shape == (256, 256)
+    assert "PSNR" in label
