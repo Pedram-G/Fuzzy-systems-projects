@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 — 2026-12-31
+
+- Real ultrasound evaluation on a CC0 gallbladder scan (pseudo-reference
+  speckle protocol + no-reference ENL/edge-preservation metrics).
+- SRAD and non-local-means baselines, implemented from the primary
+  sources, in the phantom and real-image evaluations.
+- Closed-loop simulations: fuzzy MPPT vs perturb-and-observe on a
+  single-diode PV model; fuzzy-PI LFC vs open loop.
+- Interactive Gradio demo (`app.py`, optional `demo` extra).
+- Persian RTL README (`README.fa.md`).
+
 ## 1.0.0 — 2026-12-31
 
 - Ported all three fuzzy-systems projects to a tested Python package

@@ -1,0 +1,196 @@
+{
+  "pseudo_reference": {
+    "var=0.01": {
+      "bilateral_log": {
+        "psnr_db_mean": 31.073,
+        "psnr_db_std": 0.027,
+        "ssim_mean": 0.8886,
+        "ssim_std": 0.0002
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 27.36,
+        "psnr_db_std": 0.0,
+        "ssim_mean": 0.8847,
+        "ssim_std": 0.0005
+      },
+      "gaussian": {
+        "psnr_db_mean": 40.301,
+        "psnr_db_std": 0.101,
+        "ssim_mean": 0.964,
+        "ssim_std": 0.0006
+      },
+      "mean_5x5": {
+        "psnr_db_mean": 38.054,
+        "psnr_db_std": 0.055,
+        "ssim_mean": 0.9379,
+        "ssim_std": 0.0005
+      },
+      "median_5x5": {
+        "psnr_db_mean": 38.2,
+        "psnr_db_std": 0.035,
+        "ssim_mean": 0.9403,
+        "ssim_std": 0.0003
+      },
+      "nlm_log": {
+        "psnr_db_mean": 37.292,
+        "psnr_db_std": 0.082,
+        "ssim_mean": 0.9284,
+        "ssim_std": 0.0006
+      },
+      "noisy": {
+        "psnr_db_mean": 31.937,
+        "psnr_db_std": 0.035,
+        "ssim_mean": 0.8313,
+        "ssim_std": 0.001
+      },
+      "srad": {
+        "psnr_db_mean": 38.022,
+        "psnr_db_std": 0.095,
+        "ssim_mean": 0.9409,
+        "ssim_std": 0.001
+      }
+    },
+    "var=0.04": {
+      "bilateral_log": {
+        "psnr_db_mean": 30.083,
+        "psnr_db_std": 0.04,
+        "ssim_mean": 0.8775,
+        "ssim_std": 0.0007
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 27.055,
+        "psnr_db_std": 0.002,
+        "ssim_mean": 0.8651,
+        "ssim_std": 0.0011
+      },
+      "gaussian": {
+        "psnr_db_mean": 36.032,
+        "psnr_db_std": 0.131,
+        "ssim_mean": 0.9205,
+        "ssim_std": 0.0015
+      },
+      "mean_5x5": {
+        "psnr_db_mean": 36.275,
+        "psnr_db_std": 0.114,
+        "ssim_mean": 0.9175,
+        "ssim_std": 0.0012
+      },
+      "median_5x5": {
+        "psnr_db_mean": 35.301,
+        "psnr_db_std": 0.033,
+        "ssim_mean": 0.905,
+        "ssim_std": 0.0008
+      },
+      "nlm_log": {
+        "psnr_db_mean": 34.106,
+        "psnr_db_std": 0.077,
+        "ssim_mean": 0.8947,
+        "ssim_std": 0.0004
+      },
+      "noisy": {
+        "psnr_db_mean": 25.921,
+        "psnr_db_std": 0.037,
+        "ssim_mean": 0.6689,
+        "ssim_std": 0.0015
+      },
+      "srad": {
+        "psnr_db_mean": 35.386,
+        "psnr_db_std": 0.186,
+        "ssim_mean": 0.9101,
+        "ssim_std": 0.0027
+      }
+    },
+    "var=0.09": {
+      "bilateral_log": {
+        "psnr_db_mean": 27.934,
+        "psnr_db_std": 0.048,
+        "ssim_mean": 0.7937,
+        "ssim_std": 0.0021
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 26.288,
+        "psnr_db_std": 0.014,
+        "ssim_mean": 0.8268,
+        "ssim_std": 0.0015
+      },
+      "gaussian": {
+        "psnr_db_mean": 32.942,
+        "psnr_db_std": 0.145,
+        "ssim_mean": 0.8682,
+        "ssim_std": 0.0025
+      },
+      "mean_5x5": {
+        "psnr_db_mean": 34.342,
+        "psnr_db_std": 0.155,
+        "ssim_mean": 0.889,
+        "ssim_std": 0.0019
+      },
+      "median_5x5": {
+        "psnr_db_mean": 32.932,
+        "psnr_db_std": 0.051,
+        "ssim_mean": 0.8632,
+        "ssim_std": 0.0009
+      },
+      "nlm_log": {
+        "psnr_db_mean": 31.302,
+        "psnr_db_std": 0.083,
+        "ssim_mean": 0.8617,
+        "ssim_std": 0.0005
+      },
+      "noisy": {
+        "psnr_db_mean": 22.422,
+        "psnr_db_std": 0.037,
+        "ssim_mean": 0.5661,
+        "ssim_std": 0.0018
+      },
+      "srad": {
+        "psnr_db_mean": 33.373,
+        "psnr_db_std": 0.244,
+        "ssim_mean": 0.8776,
+        "ssim_std": 0.0043
+      }
+    }
+  },
+  "no_reference": {
+    "mean_5x5": {
+      "enl_roi": 45.35,
+      "speckle_index_roi": 0.1485,
+      "edge_preservation": 0.8921
+    },
+    "median_5x5": {
+      "enl_roi": 43.48,
+      "speckle_index_roi": 0.1517,
+      "edge_preservation": 0.9448
+    },
+    "gaussian": {
+      "enl_roi": 42.66,
+      "speckle_index_roi": 0.1531,
+      "edge_preservation": 0.9662
+    },
+    "bilateral_log": {
+      "enl_roi": 54.61,
+      "speckle_index_roi": 0.1353,
+      "edge_preservation": 0.8147
+    },
+    "srad": {
+      "enl_roi": 40.4,
+      "speckle_index_roi": 0.1573,
+      "edge_preservation": 0.9317
+    },
+    "nlm_log": {
+      "enl_roi": 43.25,
+      "speckle_index_roi": 0.1521,
+      "edge_preservation": 0.9538
+    },
+    "fuzzy_fixed": {
+      "enl_roi": 45.58,
+      "speckle_index_roi": 0.1481,
+      "edge_preservation": 0.4814
+    },
+    "original": {
+      "enl_roi": 39.28,
+      "speckle_index_roi": 0.1596,
+      "edge_preservation": 1.0
+    }
+  }
+}
