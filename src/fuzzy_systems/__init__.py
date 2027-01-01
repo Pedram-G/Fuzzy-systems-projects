@@ -7,7 +7,7 @@ from .metrics import psnr, ssim
 from .pv import control_surface, pv_fuzzy_output
 from .speckle import add_speckle, fuzzy_speckle_denoise
 
-__version__ = "1.1.0"
+__version__ = "1.2.0"
 
 __all__ = [
     "add_speckle",

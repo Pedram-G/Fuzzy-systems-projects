@@ -126,9 +126,12 @@ def main(out_dir: str = "results") -> None:
         writer.writerows(rows)
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     from .closed_loop import simulate_lfc_closed_loop, simulate_pv_mppt
-    from .real_image import evaluate_real_image
+    from .real_image import evaluate_multiple_real_images, evaluate_real_image
 
     (out / "real_image.json").write_text(json.dumps(evaluate_real_image(), indent=2) + "\n")
+    (out / "multi_real.json").write_text(
+        json.dumps(evaluate_multiple_real_images(), indent=2) + "\n"
+    )
     pv = simulate_pv_mppt()
     closed = {
         "pv_mppt": {

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fuzzy-systems-projects"
-version = "1.1.0"
+version = "1.2.0"
 description = "Three fuzzy-systems course projects ported to Python with honest, reproducible evaluation"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,10 +20,13 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
 demo = ["gradio>=4"]
+deep = ["tensorflow>=2.16"]
 
 [project.scripts]
 fuzzy-evaluate = "fuzzy_systems.experiments:main"
 fuzzy-figures = "fuzzy_systems.figures:main"
+fuzzy-tune = "fuzzy_systems.tuning:main"
+fuzzy-train-deep = "fuzzy_systems.deep:main"
 
 [project.urls]
 Repository = "https://github.com/Pedram-G/fuzzy-systems-projects"

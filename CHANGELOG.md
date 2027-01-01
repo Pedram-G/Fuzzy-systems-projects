@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 — 2027-01-01
+
+- Evaluation extended to three real ultrasound scans (gallbladder and
+  liver, CC0; kidney, CC BY 4.0), with per-scan and aggregate results.
+- Fixed SRAD returning NaNs when the corner region used for the
+  speckle-scale estimate is black (found via the liver scan); the
+  estimate now falls back to the median local coefficient of variation.
+- Learned-denoiser comparison: a compact residual CNN (DnCNN-style,
+  optional `deep` extra) trained on synthetic phantoms only, evaluated
+  on the phantom and the real scans; weights and results committed.
+- Parameter tuning: full grid search on disjoint validation phantoms,
+  held-out evaluation of the winner; original parameters kept as the
+  default because the tuned set does not generalise to real scans.
+- Removed the Persian README.
+
 ## 1.1.0 — 2026-12-31
 
 - Real ultrasound evaluation on a CC0 gallbladder scan (pseudo-reference
