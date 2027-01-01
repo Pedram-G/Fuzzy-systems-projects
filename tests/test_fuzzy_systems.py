@@ -115,3 +115,46 @@ def test_demo_core_without_gradio():
     clean, noisy, out, label = module.denoise("Synthetic phantom", 0.04, "SRAD")
     assert clean.shape == noisy.shape == out.shape == (256, 256)
     assert "PSNR" in label
+
+
+def test_multiple_real_ultrasounds_load_and_denoise():
+    from fuzzy_systems.real_image import REAL_IMAGES, load_real_ultrasound
+
+    assert set(REAL_IMAGES) == {"gallbladder", "liver", "kidney"}
+    for name in REAL_IMAGES:
+        image = load_real_ultrasound(name)
+        assert image.shape == (256, 256)
+        noisy = add_speckle(image, 0.04, seed=42)
+        out = fuzzy_speckle_denoise(noisy)
+        assert np.isfinite(out).all()
+        assert ssim(out, image) > ssim(noisy, image)
+
+
+def test_random_phantom_and_training_patches():
+    from fuzzy_systems.deep import make_training_patches, random_phantom
+
+    a, b = random_phantom(128, seed=1), random_phantom(128, seed=2)
+    assert a.shape == (128, 128) and not np.array_equal(a, b)
+    assert np.array_equal(a, random_phantom(128, seed=1))
+    noisy, clean = make_training_patches(n_patches=8, patch=32, seed=3)
+    assert noisy.shape == clean.shape == (8, 32, 32, 1)
+    assert noisy.min() >= 0 and clean.max() <= 1
+
+
+def test_tuning_grid_contains_defaults():
+    from fuzzy_systems.tuning import DEFAULT_PARAMS, GRID
+
+    for key, value in DEFAULT_PARAMS.items():
+        assert value in GRID[key]
+
+
+def test_srad_finite_on_all_real_scans():
+    # Regression: the liver crop has a black corner, which made the
+    # corner-based speckle-scale estimate zero and SRAD return NaNs.
+    from fuzzy_systems import srad
+    from fuzzy_systems.real_image import REAL_IMAGES, load_real_ultrasound
+
+    for name in REAL_IMAGES:
+        image = load_real_ultrasound(name)
+        out = srad(add_speckle(image, 0.04, seed=42), iterations=20)
+        assert np.isfinite(out).all()

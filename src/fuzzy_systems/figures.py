@@ -15,7 +15,7 @@ from .experiments import baselines, make_phantom
 from .lfc import simulate_step
 from .metrics import psnr, ssim
 from .pv import control_surface
-from .real_image import load_real_ultrasound
+from .real_image import REAL_IMAGES, load_real_ultrasound
 from .speckle import add_speckle, fuzzy_speckle_denoise
 
 
@@ -118,6 +118,91 @@ def closed_loop_panel(out: Path) -> None:
     plt.close(fig)
 
 
+def multi_real_panel(out: Path) -> None:
+    fig, axes = plt.subplots(len(REAL_IMAGES), 4, figsize=(12, 9))
+    for row, name in enumerate(REAL_IMAGES):
+        original = load_real_ultrasound(name)
+        noisy = add_speckle(original, 0.04, seed=42)
+        panels = [
+            (f"{name} (original)", original),
+            ("+ speckle var=0.04", noisy),
+            ("Fuzzy CV filter", fuzzy_speckle_denoise(noisy)),
+            ("NLM (log)", nlm_log(noisy)),
+        ]
+        for ax, (title, img) in zip(axes[row], panels, strict=True):
+            ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+            ax.set_title(title, fontsize=10)
+            ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out / "multi_real_panel.png", dpi=150)
+    plt.close(fig)
+
+
+def deep_panel(out: Path) -> None:
+    """Phantom and gallbladder: fuzzy filter vs trained residual CNN."""
+    from .deep import WEIGHTS_PATH, deep_denoise
+
+    if not WEIGHTS_PATH.exists():
+        print("skipping deep panel: no trained weights")
+        return
+    rows = []
+    for label, reference in [
+        ("Phantom", make_phantom()),
+        ("Gallbladder US", load_real_ultrasound()),
+    ]:
+        noisy = add_speckle(reference, 0.04, seed=42)
+        rows.append(
+            [
+                (f"{label} (reference)", reference),
+                ("+ speckle var=0.04", noisy),
+                ("Fuzzy CV filter", fuzzy_speckle_denoise(noisy)),
+                ("DnCNN-lite (synthetic-trained)", deep_denoise(noisy)),
+            ]
+        )
+    fig, axes = plt.subplots(2, 4, figsize=(12, 6.4))
+    for row_axes, panels in zip(axes, rows, strict=True):
+        for ax, (title, img) in zip(row_axes, panels, strict=True):
+            ax.imshow(img, cmap="gray", vmin=0, vmax=255)
+            ax.set_title(title, fontsize=10)
+            ax.axis("off")
+    fig.tight_layout()
+    fig.savefig(out / "deep_comparison.png", dpi=150)
+    plt.close(fig)
+
+
+def tuning_panel(out: Path) -> None:
+    """Held-out SSIM: original parameters vs grid-search winner."""
+    import json
+
+    tuning_path = Path("results/tuning.json")
+    if not tuning_path.exists():
+        print("skipping tuning panel: no results/tuning.json")
+        return
+    held = json.loads(tuning_path.read_text())["held_out"]["phantom"]
+    labels = list(held)
+    x = range(len(labels))
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.bar(
+        [i - 0.2 for i in x],
+        [held[k]["fuzzy_default"]["ssim_mean"] for k in labels],
+        width=0.4,
+        label="Original parameters",
+    )
+    ax.bar(
+        [i + 0.2 for i in x],
+        [held[k]["fuzzy_tuned"]["ssim_mean"] for k in labels],
+        width=0.4,
+        label="Tuned parameters",
+    )
+    ax.set_xticks(list(x), [f"speckle {k}" for k in labels])
+    ax.set_ylabel("SSIM (held-out phantom, mean of 3 seeds)")
+    ax.set_title("Fuzzy filter parameters: original vs tuned")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(out / "tuning.png", dpi=150)
+    plt.close(fig)
+
+
 def main(out_dir: str = "figures") -> None:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -126,6 +211,12 @@ def main(out_dir: str = "figures") -> None:
     lfc_step(out)
     real_ultrasound_panel(out)
     closed_loop_panel(out)
+    multi_real_panel(out)
+    tuning_panel(out)
+    try:
+        deep_panel(out)
+    except ImportError:
+        print("skipping deep panel: tensorflow not installed")
     print(f"figures written to {out}")
 
 

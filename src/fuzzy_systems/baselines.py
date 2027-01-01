@@ -40,6 +40,17 @@ def srad(
     if q0 is None:
         corner = img[: max(8, img.shape[0] // 8), : max(8, img.shape[1] // 8)]
         q0 = float(corner.std() / max(corner.mean(), 1e-9))
+        if not np.isfinite(q0) or q0 < 0.02:
+            # Degenerate corner (e.g. the black sector outside the scan):
+            # fall back to the median local coefficient of variation over
+            # non-black 16x16 blocks, capped to a plausible speckle scale.
+            cvs = []
+            for i in range(0, img.shape[0] - 15, 16):
+                for j in range(0, img.shape[1] - 15, 16):
+                    block = img[i : i + 16, j : j + 16]
+                    if block.mean() > 20:
+                        cvs.append(block.std() / block.mean())
+            q0 = float(np.clip(np.median(cvs), 0.05, 0.35)) if cvs else 0.2
     for step in range(iterations):
         north, south = _shift(img, -1, 0), _shift(img, 1, 0)
         west, east = _shift(img, 0, -1), _shift(img, 0, 1)
@@ -52,7 +63,7 @@ def srad(
         ) / np.maximum(denom, 1e-12)
         q0_t = q0 * np.exp(-0.05 * step * dt * 10.0)
         diffusion = 1.0 / (1.0 + (icov_sq - q0_t**2) / (q0_t**2 * (1.0 + q0_t**2)))
-        diffusion = np.clip(diffusion, 0.0, 1.0)
+        diffusion = np.clip(np.nan_to_num(diffusion, nan=0.0), 0.0, 1.0)
         # Divergence of c * grad, discretised on the 4-neighbourhood.
         flux = (
             _shift(diffusion, -1, 0) * (north - img)
