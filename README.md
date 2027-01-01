@@ -1,10 +1,8 @@
 # Fuzzy Systems Projects
 
-[فارسی](README.fa.md)
-
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
-![version](https://img.shields.io/badge/version-1.1.0-blue)
+![version](https://img.shields.io/badge/version-1.2.0-blue)
 
 Three fuzzy-systems course projects, originally implemented in MATLAB /
 Simulink, ported to a tested Python package with an honest, reproducible
@@ -71,6 +69,66 @@ ranking holds on real anatomy. Full tables in [`RESULTS.md`](RESULTS.md).
 
 ![Real ultrasound panel](figures/real_ultrasound_panel.png)
 
+### Three real scans
+
+The pseudo-reference protocol (speckle variance 0.04, seeds 42/1/7) on
+three openly licensed scans — gallbladder and liver (CC0) and kidney
+(CC BY 4.0), see [`data/ATTRIBUTION.md`](data/ATTRIBUTION.md) — averaged
+across scans (`results/multi_real.json`):
+
+| Method | PSNR (dB) | SSIM |
+|--------|----------:|-----:|
+| Noisy input | 26.20 | 0.705 |
+| **Fuzzy CV filter (fixed)** | **26.79** | **0.864** |
+| Gaussian (σ=1) | 35.45 | 0.925 |
+| Mean 5×5 | 34.53 | 0.906 |
+| SRAD | 33.14 | 0.901 |
+| Non-local means (log domain) | 33.19 | 0.880 |
+
+The single-scan ranking holds on all three anatomies: the fuzzy filter
+recovers most of the SSIM but little PSNR, and simple smoothing wins
+this protocol — partly because the reference scan already contains
+speckle, so smoothing towards it is rewarded. Adding the liver scan
+also exposed a real bug: its black sector corner made SRAD's
+corner-based speckle-scale estimate zero and the output NaN; the
+estimate now falls back to the median local coefficient of variation.
+
+![Three real scans](figures/multi_real_panel.png)
+
+### Learned denoiser comparison
+
+A compact residual CNN in the spirit of DnCNN (Zhang et al., 2017;
+26,857 parameters, `fuzzy_systems.deep`, optional `deep` extra) was
+trained on synthetic randomised phantoms only — no real image in
+training — and evaluated untouched (`results/deep_comparison.json`,
+weights in `results/dncnn_lite.weights.h5`). At speckle variance 0.04
+on the phantom it reaches PSNR 30.66 dB vs the fuzzy filter's 22.96 dB,
+but SSIM 0.727 vs 0.766; on the real scans its PSNR is 29.0–29.8 dB
+(fuzzy: 26.5–27.1 dB) while its SSIM (0.59–0.73) is well below the
+fuzzy filter's (0.81–0.91) and NLM's (0.79–0.96). The synthetic-trained
+network removes more noise energy but over-smooths real texture it
+never saw — a plain synthetic-to-real domain gap, reported as measured.
+
+![Deep comparison](figures/deep_comparison.png)
+
+### Parameter tuning
+
+The filter parameters (`w=6, h_k=2, d_k=2, e_k=4, c=1.0`) came from the
+original MATLAB script, untuned. A full grid search (324 combinations,
+SSIM objective) on randomised validation phantoms disjoint from every
+evaluation image (`fuzzy-tune`, `results/tuning.json`) selected
+`w=12, h_k=3, d_k=3, e_k=6, c=2.0` — the corner of the grid, i.e.
+stronger smoothing everywhere — improving validation SSIM
+0.755 → 0.794. Held out, the tuned set improves phantom SSIM at
+variance 0.04 (0.766 → 0.800) and 0.09 (0.630 → 0.712) but is worse at
+0.01 (0.855 → 0.840) and worse in SSIM on all three real scans
+(e.g. gallbladder 0.865 → 0.814), with lower PSNR almost everywhere.
+So the original parameters are kept as the package default — this is a
+faithful port, and the tuned set does not generalise to real anatomy —
+with the tuned set available as `fuzzy_systems.tuning.TUNED_PARAMS`.
+
+![Tuning](figures/tuning.png)
+
 ## Projects 1 and 2
 
 The PV controller's Mamdani system (2 inputs × 7 membership functions,
@@ -104,7 +162,9 @@ halves total IAE (0.0214 vs 0.0397).
 ```bash
 pip install -e ".[dev]"
 pytest -q
-fuzzy-evaluate   # writes results/*.csv/json (phantom, real image, closed loop)
+fuzzy-evaluate   # writes results/*.csv/json (phantom, real images, closed loop)
+fuzzy-tune       # grid-searches filter parameters -> results/tuning.json
+fuzzy-train-deep # trains the CNN comparison (needs the `deep` extra)
 fuzzy-figures    # writes figures/*.png
 ```
 
@@ -128,7 +188,8 @@ t, df = simulate_step(load_steps=(0.3, 0.1, 0.01))  # frequency deviation per ar
 ```
 src/fuzzy_systems/   speckle.py  baselines.py  real_image.py  closed_loop.py
                      metrics.py  pv.py  lfc.py  experiments.py  figures.py
-data/                CC0 real ultrasound sample + attribution
+                     deep.py (CNN comparison)  tuning.py (parameter search)
+data/                three openly licensed real ultrasound scans + attribution
 app.py               Gradio demo (optional `demo` extra)
 tests/               pytest suite (metrics, speckle, PV, LFC)
 results/             results.csv, summary.json (text results, no screenshots)

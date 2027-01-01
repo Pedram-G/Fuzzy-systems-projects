@@ -1,0 +1,253 @@
+{
+  "validation": "random phantoms seeds 101/202/303, speckle var=0.04, SSIM objective",
+  "default_params": {
+    "w": 6,
+    "h_k": 2,
+    "d_k": 2,
+    "e_k": 4,
+    "c": 1.0
+  },
+  "tuned_params": {
+    "w": 12,
+    "h_k": 3,
+    "d_k": 3,
+    "e_k": 6,
+    "c": 2.0
+  },
+  "default_on_validation": {
+    "w": 6,
+    "h_k": 2,
+    "d_k": 2,
+    "e_k": 4,
+    "c": 1.0,
+    "psnr_db_mean": 22.706,
+    "ssim_mean": 0.755
+  },
+  "best_on_validation": {
+    "w": 12,
+    "h_k": 3,
+    "d_k": 3,
+    "e_k": 6,
+    "c": 2.0,
+    "psnr_db_mean": 21.505,
+    "ssim_mean": 0.794
+  },
+  "top_10": [
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 6,
+      "c": 2.0,
+      "psnr_db_mean": 21.505,
+      "ssim_mean": 0.794
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 4,
+      "c": 2.0,
+      "psnr_db_mean": 21.505,
+      "ssim_mean": 0.7939
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 6,
+      "c": 1.0,
+      "psnr_db_mean": 21.505,
+      "ssim_mean": 0.7939
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 2,
+      "e_k": 6,
+      "c": 2.0,
+      "psnr_db_mean": 21.515,
+      "ssim_mean": 0.7935
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 4,
+      "c": 1.0,
+      "psnr_db_mean": 21.504,
+      "ssim_mean": 0.7935
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 2,
+      "e_k": 4,
+      "c": 2.0,
+      "psnr_db_mean": 21.515,
+      "ssim_mean": 0.7934
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 2,
+      "e_k": 6,
+      "c": 1.0,
+      "psnr_db_mean": 21.515,
+      "ssim_mean": 0.7934
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 2,
+      "e_k": 4,
+      "c": 1.0,
+      "psnr_db_mean": 21.515,
+      "ssim_mean": 0.793
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 2,
+      "c": 2.0,
+      "psnr_db_mean": 21.504,
+      "ssim_mean": 0.7927
+    },
+    {
+      "w": 12,
+      "h_k": 3,
+      "d_k": 3,
+      "e_k": 6,
+      "c": 0.5,
+      "psnr_db_mean": 21.503,
+      "ssim_mean": 0.7924
+    }
+  ],
+  "held_out": {
+    "phantom": {
+      "var=0.01": {
+        "fuzzy_default": {
+          "psnr_db_mean": 23.342,
+          "psnr_db_std": 0.011,
+          "ssim_mean": 0.8546,
+          "ssim_std": 0.0005
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 21.735,
+          "psnr_db_std": 0.009,
+          "ssim_mean": 0.84,
+          "ssim_std": 0.0009
+        },
+        "noisy": {
+          "psnr_db_mean": 27.171,
+          "psnr_db_std": 0.031,
+          "ssim_mean": 0.4465,
+          "ssim_std": 0.0012
+        }
+      },
+      "var=0.04": {
+        "fuzzy_default": {
+          "psnr_db_mean": 22.959,
+          "psnr_db_std": 0.017,
+          "ssim_mean": 0.7657,
+          "ssim_std": 0.0017
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 21.53,
+          "psnr_db_std": 0.015,
+          "ssim_mean": 0.7999,
+          "ssim_std": 0.0004
+        },
+        "noisy": {
+          "psnr_db_mean": 21.198,
+          "psnr_db_std": 0.025,
+          "ssim_mean": 0.2229,
+          "ssim_std": 0.001
+        }
+      },
+      "var=0.09": {
+        "fuzzy_default": {
+          "psnr_db_mean": 22.012,
+          "psnr_db_std": 0.057,
+          "ssim_mean": 0.6303,
+          "ssim_std": 0.0103
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 20.954,
+          "psnr_db_std": 0.056,
+          "ssim_mean": 0.712,
+          "ssim_std": 0.0017
+        },
+        "noisy": {
+          "psnr_db_mean": 17.726,
+          "psnr_db_std": 0.021,
+          "ssim_mean": 0.1428,
+          "ssim_std": 0.0008
+        }
+      }
+    },
+    "real_images_var=0.04": {
+      "gallbladder": {
+        "fuzzy_default": {
+          "psnr_db_mean": 27.055,
+          "psnr_db_std": 0.002,
+          "ssim_mean": 0.8651,
+          "ssim_std": 0.0011
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 29.105,
+          "psnr_db_std": 0.236,
+          "ssim_mean": 0.8143,
+          "ssim_std": 0.0017
+        },
+        "noisy": {
+          "psnr_db_mean": 25.921,
+          "psnr_db_std": 0.037,
+          "ssim_mean": 0.6689,
+          "ssim_std": 0.0015
+        }
+      },
+      "liver": {
+        "fuzzy_default": {
+          "psnr_db_mean": 26.825,
+          "psnr_db_std": 0.007,
+          "ssim_mean": 0.8145,
+          "ssim_std": 0.0009
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 25.236,
+          "psnr_db_std": 0.004,
+          "ssim_mean": 0.7456,
+          "ssim_std": 0.0009
+        },
+        "noisy": {
+          "psnr_db_mean": 24.954,
+          "psnr_db_std": 0.036,
+          "ssim_mean": 0.5424,
+          "ssim_std": 0.001
+        }
+      },
+      "kidney": {
+        "fuzzy_default": {
+          "psnr_db_mean": 26.496,
+          "psnr_db_std": 0.035,
+          "ssim_mean": 0.9115,
+          "ssim_std": 0.0005
+        },
+        "fuzzy_tuned": {
+          "psnr_db_mean": 25.498,
+          "psnr_db_std": 0.061,
+          "ssim_mean": 0.8666,
+          "ssim_std": 0.0008
+        },
+        "noisy": {
+          "psnr_db_mean": 27.718,
+          "psnr_db_std": 0.08,
+          "ssim_mean": 0.904,
+          "ssim_std": 0.0005
+        }
+      }
+    }
+  }
+}

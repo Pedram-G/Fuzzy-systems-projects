@@ -1,0 +1,195 @@
+{
+  "training": {
+    "epochs": 12,
+    "n_patches": 2400,
+    "parameters": 26857,
+    "train_loss": [
+      0.058125,
+      0.007295,
+      0.004787,
+      0.003525,
+      0.002827,
+      0.002433,
+      0.002176,
+      0.001974,
+      0.001807,
+      0.001674,
+      0.001567,
+      0.001477
+    ],
+    "val_loss": [
+      0.01391,
+      0.011227,
+      0.009542,
+      0.008087,
+      0.006145,
+      0.004449,
+      0.003188,
+      0.00234,
+      0.002016,
+      0.00188,
+      0.001745,
+      0.00162
+    ]
+  },
+  "phantom": {
+    "var=0.01": {
+      "dncnn_lite": {
+        "psnr_db_mean": 33.488,
+        "psnr_db_std": 0.006,
+        "ssim_mean": 0.8791,
+        "ssim_std": 0.0002
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 23.342,
+        "psnr_db_std": 0.011,
+        "ssim_mean": 0.8546,
+        "ssim_std": 0.0005
+      },
+      "nlm_log": {
+        "psnr_db_mean": 40.47,
+        "psnr_db_std": 0.166,
+        "ssim_mean": 0.9888,
+        "ssim_std": 0.0001
+      },
+      "noisy": {
+        "psnr_db_mean": 27.171,
+        "psnr_db_std": 0.031,
+        "ssim_mean": 0.4465,
+        "ssim_std": 0.0012
+      }
+    },
+    "var=0.04": {
+      "dncnn_lite": {
+        "psnr_db_mean": 30.659,
+        "psnr_db_std": 0.032,
+        "ssim_mean": 0.7266,
+        "ssim_std": 0.0011
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 22.959,
+        "psnr_db_std": 0.017,
+        "ssim_mean": 0.7657,
+        "ssim_std": 0.0017
+      },
+      "nlm_log": {
+        "psnr_db_mean": 29.586,
+        "psnr_db_std": 0.184,
+        "ssim_mean": 0.952,
+        "ssim_std": 0.0009
+      },
+      "noisy": {
+        "psnr_db_mean": 21.198,
+        "psnr_db_std": 0.025,
+        "ssim_mean": 0.2229,
+        "ssim_std": 0.001
+      }
+    },
+    "var=0.09": {
+      "dncnn_lite": {
+        "psnr_db_mean": 27.612,
+        "psnr_db_std": 0.063,
+        "ssim_mean": 0.5591,
+        "ssim_std": 0.0013
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 22.012,
+        "psnr_db_std": 0.057,
+        "ssim_mean": 0.6303,
+        "ssim_std": 0.0103
+      },
+      "nlm_log": {
+        "psnr_db_mean": 25.783,
+        "psnr_db_std": 0.061,
+        "ssim_mean": 0.88,
+        "ssim_std": 0.0017
+      },
+      "noisy": {
+        "psnr_db_mean": 17.726,
+        "psnr_db_std": 0.021,
+        "ssim_mean": 0.1428,
+        "ssim_std": 0.0008
+      }
+    }
+  },
+  "real_images_var=0.04": {
+    "gallbladder": {
+      "dncnn_lite": {
+        "psnr_db_mean": 29.226,
+        "psnr_db_std": 0.032,
+        "ssim_mean": 0.5921,
+        "ssim_std": 0.0011
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 27.055,
+        "psnr_db_std": 0.002,
+        "ssim_mean": 0.8651,
+        "ssim_std": 0.0011
+      },
+      "nlm_log": {
+        "psnr_db_mean": 34.106,
+        "psnr_db_std": 0.077,
+        "ssim_mean": 0.8947,
+        "ssim_std": 0.0004
+      },
+      "noisy": {
+        "psnr_db_mean": 25.921,
+        "psnr_db_std": 0.037,
+        "ssim_mean": 0.6689,
+        "ssim_std": 0.0015
+      }
+    },
+    "liver": {
+      "dncnn_lite": {
+        "psnr_db_mean": 29.007,
+        "psnr_db_std": 0.018,
+        "ssim_mean": 0.6649,
+        "ssim_std": 0.0008
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 26.825,
+        "psnr_db_std": 0.007,
+        "ssim_mean": 0.8145,
+        "ssim_std": 0.0009
+      },
+      "nlm_log": {
+        "psnr_db_mean": 31.136,
+        "psnr_db_std": 0.086,
+        "ssim_mean": 0.7862,
+        "ssim_std": 0.0019
+      },
+      "noisy": {
+        "psnr_db_mean": 24.954,
+        "psnr_db_std": 0.036,
+        "ssim_mean": 0.5424,
+        "ssim_std": 0.001
+      }
+    },
+    "kidney": {
+      "dncnn_lite": {
+        "psnr_db_mean": 29.762,
+        "psnr_db_std": 0.016,
+        "ssim_mean": 0.7312,
+        "ssim_std": 0.0007
+      },
+      "fuzzy_fixed": {
+        "psnr_db_mean": 26.496,
+        "psnr_db_std": 0.035,
+        "ssim_mean": 0.9115,
+        "ssim_std": 0.0005
+      },
+      "nlm_log": {
+        "psnr_db_mean": 34.333,
+        "psnr_db_std": 0.044,
+        "ssim_mean": 0.9591,
+        "ssim_std": 0.0003
+      },
+      "noisy": {
+        "psnr_db_mean": 27.718,
+        "psnr_db_std": 0.08,
+        "ssim_mean": 0.904,
+        "ssim_std": 0.0005
+      }
+    }
+  }
+}

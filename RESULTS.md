@@ -123,3 +123,54 @@ frequency deviation 4.46e-06 pu
 closed vs 1.60e-04 pu open;
 total IAE 0.0214 closed vs
 0.0397 open.
+
+## Three real scans, speckle variance 0.04
+
+Pseudo-reference protocol as above, seeds 42/1/7, mean across the
+gallbladder (CC0), liver (CC0) and kidney (CC BY 4.0) scans.
+Per-scan tables in `results/multi_real.json`.
+
+| Method | PSNR (dB) | SSIM |
+|--------|----------:|-----:|
+| noisy | 26.20 | 0.705 |
+| fuzzy_fixed | 26.79 | 0.864 |
+| bilateral_log | 29.11 | 0.863 |
+| nlm_log | 33.19 | 0.880 |
+| srad | 33.14 | 0.901 |
+| median_5x5 | 34.00 | 0.898 |
+| mean_5x5 | 34.53 | 0.906 |
+| gaussian | 35.45 | 0.925 |
+
+Per scan, fuzzy SSIM: gallbladder 0.865, liver 0.815, kidney 0.912
+(noisy: 0.669 / 0.542 / 0.904).
+
+## Learned denoiser (DnCNN-lite, synthetic-trained only)
+
+26,857 parameters, 2,400 synthetic patches, 12 epochs; no real image
+in training. Full tables in `results/deep_comparison.json`.
+
+Phantom, variance 0.04: dncnn_lite PSNR 30.66 dB / SSIM 0.727;
+fuzzy_fixed 22.96 / 0.766; nlm_log 29.59 / 0.952; noisy 21.20 / 0.223.
+Phantom, variance 0.01: dncnn_lite 33.49 / 0.879; fuzzy 23.34 / 0.855.
+Phantom, variance 0.09: dncnn_lite 27.61 / 0.559; fuzzy 22.01 / 0.630.
+
+Real scans, variance 0.04 (PSNR / SSIM): gallbladder dncnn_lite
+29.23 / 0.592, fuzzy 27.06 / 0.865, nlm 34.11 / 0.895; liver
+29.01 / 0.665, fuzzy 26.83 / 0.815, nlm 31.14 / 0.786; kidney
+29.76 / 0.731, fuzzy 26.50 / 0.912, nlm 34.33 / 0.959. The network
+wins PSNR against the fuzzy filter everywhere and loses SSIM on real
+texture it never saw in training.
+
+## Parameter tuning
+
+Grid search (324 combinations) on randomised validation phantoms
+(seeds 101/202/303, variance 0.04, SSIM objective): original
+parameters SSIM 0.755 / PSNR 22.71 dB; winner
+`w=12, h_k=3, d_k=3, e_k=6, c=2.0` SSIM 0.794 / PSNR 21.51 dB.
+Held-out phantom SSIM, original → tuned: var 0.01 0.855 → 0.840,
+var 0.04 0.766 → 0.800, var 0.09 0.630 → 0.712. Held-out real scans
+(var 0.04) SSIM, original → tuned: gallbladder 0.865 → 0.814, liver
+0.815 → 0.746, kidney 0.912 → 0.867. The tuned set is stronger
+smoothing that helps the phantom at high noise and hurts real scans,
+so the original parameters remain the default. Full results in
+`results/tuning.json`.
